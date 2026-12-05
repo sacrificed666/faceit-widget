@@ -1,0 +1,279 @@
+// A spacing that follows the density of the widget
+@function space($value) {
+  @return calc(var(--w-space) * #{$value});
+}
+
+// The team sits in the panel of a widget, its rows inside
+.team {
+  inline-size: max-content;
+  gap: space(0.625em);
+  padding: space(0.75em) space(1em) space(0.875em);
+
+  ol,
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+// The title and the team average along the top
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(1.5em);
+}
+
+.title {
+  font-size: 0.9375em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.average {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.averageLabel {
+  color: var(--w-muted);
+  font-size: 0.6875em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+
+  .caps & {
+    font-size: 0.625em;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+}
+
+// A player: the avatar, the nickname with its flag and the place under it
+.player {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.avatar {
+  flex-shrink: 0;
+  border-radius: var(--w-shape) !important;
+}
+
+.who {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.0625em;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125em;
+  font-size: 0.875em;
+  font-weight: 700;
+}
+
+.nickname {
+  max-inline-size: 9em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rank {
+  color: var(--w-muted);
+  font-size: 0.6875em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+// The level mark and the ELO together
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375em;
+}
+
+.level {
+  width: 1.5em;
+  height: 1.5em;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.elo {
+  font-family: var(--w-figures);
+  font-size: calc(1.0625em * var(--w-figure));
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.figure {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.good {
+  color: var(--w-good);
+}
+
+.bad {
+  color: var(--w-bad);
+}
+
+// Today as wins and losses side by side, quiet before the first match
+.today {
+  display: inline-flex;
+  gap: 0.1875em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.idle,
+.idle > * {
+  color: var(--w-muted);
+}
+
+// The latest results as dots, the newest first
+.form {
+  display: flex;
+  gap: 0.25em;
+
+  li {
+    width: 0.4375em;
+    height: 0.4375em;
+    border-radius: 50%;
+  }
+}
+
+.won {
+  background-color: var(--w-good);
+}
+
+.lost {
+  background-color: var(--w-bad);
+}
+
+// The table: named columns, a hairline between players
+.table {
+  border-collapse: collapse;
+  font-size: 1em;
+
+  th,
+  td {
+    padding: space(0.3125em) space(0.625em);
+    text-align: start;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-inline-start: 0;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-inline-end: 0;
+  }
+
+  thead th {
+    padding-block: 0 space(0.375em);
+    color: var(--w-muted);
+    font-size: 0.6875em;
+    font-weight: 700;
+
+    .caps & {
+      font-size: 0.625em;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+  }
+
+  tbody tr + tr > * {
+    border-top: 1px solid var(--w-rule);
+  }
+
+  tbody th {
+    font-weight: inherit;
+  }
+}
+
+// The cards: one small block per player in a row
+.cards {
+  display: flex;
+  gap: space(0.75em);
+}
+
+.card {
+  display: flex;
+  min-width: 7.5em;
+  flex-direction: column;
+  align-items: center;
+  gap: space(0.375em);
+  border-radius: calc(var(--radius) * 0.8);
+  padding: space(0.625em) space(0.75em);
+  background-color: var(--w-track);
+  text-align: center;
+
+  .who {
+    align-items: center;
+  }
+}
+
+.stats {
+  display: flex;
+  gap: 0.75em;
+  margin: 0;
+
+  dt {
+    color: var(--w-muted);
+    font-size: 0.625em;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.875em;
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 0.625em;
+  font-size: 0.875em;
+}
+
+// The compact lines: the level, the ELO, the name and today
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: space(0.375em);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: space(0.75em);
+
+  .today {
+    margin-left: auto;
+    font-size: 0.875em;
+  }
+}

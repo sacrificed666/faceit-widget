@@ -1,0 +1,142 @@
+@use "@/shared/styles/mixins" as *;
+
+.header {
+  position: relative;
+  z-index: 30;
+}
+
+// One row from sm up; on phones the navigation moves under the logo
+.bar {
+  display: flex;
+  max-width: var(--layout-width);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-inline: auto;
+  padding-block: 1rem;
+
+  @include gutter;
+
+  @include from(sm) {
+    flex-wrap: nowrap;
+    column-gap: 1rem;
+  }
+}
+
+.home {
+  display: flex;
+  min-width: 0;
+
+  @include below(sm) {
+    flex: 1;
+  }
+}
+
+.brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+
+  @include text(base);
+
+  @include from(sm) {
+    @include text(lg);
+  }
+}
+
+// The logo lifts a little under the pointer
+.logo {
+  transition-property: transform, translate, scale, rotate;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease);
+
+  @include can-hover {
+    .brand:hover & {
+      translate: 0 -0.125rem;
+    }
+  }
+}
+
+.name {
+  @include truncate;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+
+  @include hide-in-print;
+}
+
+// The pages as one track under the logo on phones, plain links beside it from sm up
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+  background-color: var(--inset);
+  scrollbar-width: none;
+
+  @include chamfer(0.5rem);
+
+  @include below(sm) {
+    order: 3;
+    width: 100%;
+  }
+
+  @include from(sm) {
+    gap: 0.25rem;
+    margin-left: 1rem;
+    overflow: visible;
+    padding: 0;
+    background-color: transparent;
+    clip-path: none;
+  }
+
+  @include hide-in-print;
+}
+
+// A page in small capitals that reaches a finger's height on touch screens
+.link {
+  @include touch-reach(0.375rem, 0);
+
+  display: block;
+  flex: 1 0 auto;
+  padding: 0.5rem 0.625rem;
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  @include transition-colors;
+
+  @include from(sm) {
+    flex: none;
+    padding-inline: 0.875rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+  }
+
+  @include hover {
+    background-color: var(--hover);
+    color: var(--ink);
+  }
+
+  &:focus-visible {
+    @include focus-ring(-2px);
+  }
+}
+
+.on {
+  @include chosen;
+}
