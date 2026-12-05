@@ -13,6 +13,7 @@ import type { Flash } from "@/features/widget/ui/Widget/Widget";
 import type { Locale } from "@/shared/i18n/locales";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
+import { useKeepFocusClear } from "@/shared/lib/keepFocusClear";
 import { useOrigin } from "@/shared/lib/useOrigin";
 import Icon from "@/shared/ui/Icon/Icon";
 import Panel from "@/shared/ui/Panel/Panel";
@@ -143,6 +144,8 @@ const Builder = ({ widgetMessages }: BuilderProps) => {
   const outcomeTimer = useRef(0);
   const tryingNow = useRef<PresetId | null>(null);
   const seen = useRef<Size | null>(null);
+  const sidebar = useRef<HTMLElement>(null);
+  useKeepFocusClear(sidebar);
   const language = chosen ?? locale;
   const text = widgetText(language, widgetMessages[language] ?? {});
   const preview = withTrial(previewSnapshot(lookup), trial);
@@ -205,7 +208,7 @@ const Builder = ({ widgetMessages }: BuilderProps) => {
   return (
     <div className={styles.builder}>
       <div className={styles.workspace}>
-        <aside aria-label={t("builder.label")} className={styles.sidebar}>
+        <aside aria-label={t("builder.label")} ref={sidebar} className={styles.sidebar}>
           <h2 className="visually-hidden">{t("builder.label")}</h2>
           <div className={styles.player}>
             <PlayerField

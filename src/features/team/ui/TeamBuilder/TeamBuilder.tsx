@@ -13,6 +13,7 @@ import type { WidgetSettings } from "@/features/widget/model/settings";
 import { widgetText, type WidgetMessages } from "@/features/widget/model/text";
 import type { Locale } from "@/shared/i18n/locales";
 import { useI18n } from "@/shared/i18n/useI18n";
+import { useKeepFocusClear } from "@/shared/lib/keepFocusClear";
 import { useOrigin } from "@/shared/lib/useOrigin";
 import Icon from "@/shared/ui/Icon/Icon";
 import Tabs from "@/shared/ui/Tabs/Tabs";
@@ -112,6 +113,8 @@ const TeamBuilder = ({ widgetMessages }: TeamBuilderProps) => {
   const href = players.length > 0 && origin ? teamHref(origin, language, settings) : null;
   const measured = useCallback((next: Size) => setSize(next), []);
   const list = useRef<HTMLOListElement>(null);
+  const sidebar = useRef<HTMLElement>(null);
+  useKeepFocusClear(sidebar);
   const duplicates = duplicatesOf(lookups.slice(0, nicknames.length));
 
   // Puts the focus in the field of a place once the list has changed
@@ -120,7 +123,7 @@ const TeamBuilder = ({ widgetMessages }: TeamBuilderProps) => {
 
   return (
     <div className={styles.builder}>
-      <aside aria-label={t("team.players")} className={styles.sidebar}>
+      <aside aria-label={t("team.players")} ref={sidebar} className={styles.sidebar}>
         <section className={styles.members}>
           <h2 className={styles.heading}>{t("team.players")}</h2>
           <ol ref={list} className={styles.list}>
