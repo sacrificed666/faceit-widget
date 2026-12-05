@@ -1,6 +1,6 @@
 import { AxeBuilder } from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
 
+import { expect, test, type Page } from "./fixtures";
 import { clippedText, openSettings } from "./helpers";
 
 const ANNA = "0b7d1c2e-5a4f-4e3b-9c8d-000000000001";
@@ -73,6 +73,8 @@ for (const [path, settings] of [
     await page.setViewportSize({ width: 360, height: 780 });
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    // Words are measured in the page's own typeface, not the fallback before it loads
+    await page.evaluate(async () => document.fonts.ready);
     expect(await clippedText(page)).toEqual([]);
     // The clipped words of a tab once it is open
     const clippedOn = async (index: number) => {

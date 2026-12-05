@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 
 const ANNA = "0b7d1c2e-5a4f-4e3b-9c8d-000000000001";
 

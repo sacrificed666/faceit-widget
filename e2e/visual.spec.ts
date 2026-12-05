@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 // The missing page, as the mock data follows the clock
 for (const colorScheme of ["light", "dark"] as const) {

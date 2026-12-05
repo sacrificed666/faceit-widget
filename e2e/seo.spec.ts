@@ -1,6 +1,5 @@
-import { expect, test } from "@playwright/test";
-
 import { LOCALES } from "../src/shared/i18n/locales";
+import { expect, test } from "./fixtures";
 
 test.skip(({ isMobile }) => isMobile, "The markup for search engines is the same on every screen");
 

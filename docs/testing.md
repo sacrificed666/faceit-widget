@@ -22,7 +22,7 @@ They cover the FACEIT client (retries, rate limits, 404 and rejected keys), pars
 
 ## 🎭 Browser tests
 
-`npm run test:e2e` builds the app and starts it on port 3120 next to a mock FACEIT API on port 4020 (`e2e/faceit-api.ts`), so no key is needed:
+`npm run test:e2e` builds the app and starts it on port 3120 next to a mock FACEIT API on port 4020 (`e2e/faceit-api.ts`), so no key is needed. The map pictures of the Counter-Strike Wiki are answered by `e2e/fixtures.ts` with a grey pixel, as the wiki turns CI runners away with 404:
 
 | Nickname      | Behaves as                                |
 | ------------- | ----------------------------------------- |
