@@ -28,7 +28,6 @@ RUN --mount=type=secret,id=env,target=/app/.env.production npm run build
 FROM base AS runtime
 ARG APP_ENV=production
 ENV NODE_ENV=production APP_ENV=${APP_ENV} HOSTNAME=0.0.0.0 PORT=3000
-COPY --from=build --chown=node:node /app/public ./public
 COPY --from=build --chown=node:node --exclude=.env* /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 # Runs as the unprivileged node user
