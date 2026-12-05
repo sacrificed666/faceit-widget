@@ -1,0 +1,66 @@
+@use "@/shared/styles/mixins" as *;
+
+// A group of the tab under a small heading, a hairline above the next
+.group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.625rem;
+
+  & + & {
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+// Group headings in the heavy italic capitals of the broadcast
+.heading {
+  @include display;
+
+  color: var(--ink);
+  line-height: 1.2;
+
+  @include text(sm);
+}
+
+.count {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+
+  @include text(xs);
+}
+
+// The title in a field with cut corners, 16 px on touch screens
+.input {
+  @include chamfer-surface(0.375rem, var(--inset), var(--line-strong));
+
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  color: var(--ink);
+  font-weight: 600;
+
+  @include text(sm);
+  @include transition-colors;
+
+  @include hover {
+    --edge: rgb(var(--accent-rgb) / 0.5);
+  }
+
+  @media (pointer: coarse) {
+    font-size: 1rem;
+  }
+}
+
+// The parts as a short list of switches
+.switches {
+  display: flex;
+  flex-direction: column;
+}

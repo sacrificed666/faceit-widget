@@ -1,0 +1,178 @@
+@use "@/shared/styles/mixins" as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+// The name of the field heads its block in the heavy italic capitals
+.label {
+  @include display;
+
+  color: var(--ink);
+  line-height: 1.2;
+
+  @include text(sm);
+}
+
+// The field with cut corners and the search icon inside
+.box {
+  @include chamfer-surface(0.375rem, var(--inset), var(--line-strong));
+
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 1rem;
+
+  @include transition-colors;
+
+  @include hover {
+    --edge: rgb(var(--accent-rgb) / 0.5);
+  }
+
+  &:focus-within {
+    @include chamfer-focus;
+  }
+}
+
+// A problem tints the edge red
+.invalid {
+  --edge: color-mix(in oklab, var(--bad) 60%, transparent);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+}
+
+// The field itself, 16 px on touch screens so iOS does not zoom
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  outline: none;
+  color: var(--ink);
+  font-weight: 600;
+
+  @include text(base);
+
+  // The clearing cross in the ink of the page instead of the browser's own blue
+  &::-webkit-search-cancel-button {
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--ink-muted);
+    cursor: pointer;
+    appearance: none;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  &::-webkit-search-cancel-button:hover {
+    background-color: var(--ink);
+  }
+}
+
+.hint {
+  color: var(--ink-muted);
+
+  @include text(xs);
+}
+
+.status {
+  min-height: 1.25rem;
+}
+
+.searching {
+  color: var(--ink-secondary);
+
+  @include text(sm);
+}
+
+.problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--bad);
+  font-weight: 600;
+
+  @include text(sm);
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+}
+
+// The found player in a row, with a link to the profile
+.found {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  padding: 0.75rem;
+  background-color: var(--raised);
+  animation: found-in 240ms var(--ease-out);
+}
+
+// The found player fades in with a small rise
+@keyframes found-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+.who {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nickname {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-weight: 800;
+
+  @include text(base);
+
+  span {
+    @include truncate;
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.75rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+
+  @include text(xs);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--good);
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.profile {
+  flex-shrink: 0;
+}

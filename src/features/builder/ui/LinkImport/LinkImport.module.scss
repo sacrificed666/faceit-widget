@@ -1,0 +1,93 @@
+@use "@/shared/styles/mixins" as *;
+
+// A quiet disclosure
+.import {
+  min-width: 0;
+}
+
+.summary {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  border-radius: 0.125rem;
+  padding: 0.25rem 0.75rem;
+  margin-left: -0.75rem;
+  color: var(--accent-text);
+  font-weight: 600;
+  cursor: pointer;
+
+  @include text(sm);
+  @include transition-colors;
+
+  @include hover {
+    background-color: var(--hover);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// The field fades in with a small rise when it opens
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  animation: open-in 200ms var(--ease-out);
+}
+
+@keyframes open-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+.label {
+  color: var(--ink-muted);
+  font-weight: 600;
+
+  @include text(xs);
+}
+
+.field {
+  @include chamfer-surface(0.375rem, var(--inset), var(--line-strong));
+
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  color: var(--ink);
+
+  @include text(sm);
+
+  &[aria-invalid="true"] {
+    --edge: color-mix(in oklab, var(--bad) 60%, transparent);
+  }
+
+  @media (pointer: coarse) {
+    font-size: 1rem;
+  }
+}
+
+.hint {
+  color: var(--ink-muted);
+
+  @include text(xs);
+}
+
+.done,
+.problem {
+  min-height: 1rem;
+  font-weight: 600;
+
+  @include text(xs);
+}
+
+.done {
+  color: var(--good);
+}
+
+.problem {
+  color: var(--bad);
+}

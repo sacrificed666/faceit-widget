@@ -1,0 +1,192 @@
+// The interface lies over the whole stream frame and never takes a press
+.hud {
+  --hud: #ecc560;
+
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  pointer-events: none;
+}
+
+// Words and figures of the HUD: heavy, with a dark edge like in the game
+.clock,
+.score,
+.name,
+.big,
+.reserve,
+.money,
+.weapon,
+.slot {
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: rgb(0 0 0 / 50%);
+  stroke-width: 4px;
+}
+
+// Small words keep a thinner edge so their letters stay open
+.name,
+.weapon,
+.slot,
+.score {
+  stroke-width: 2.5px;
+}
+
+// The round clock and the score under it in the sides' colours
+.box {
+  fill: rgb(10 12 14 / 55%);
+}
+
+.clock {
+  fill: #ffffff;
+  font-size: 27px;
+}
+
+.score {
+  font-size: 19px;
+}
+
+.own {
+  fill: #e8b448;
+}
+
+.other {
+  fill: #6f9fe0;
+}
+
+.face {
+  fill: rgb(255 255 255 / 42%);
+}
+
+// The radar: a dark disc, the map's overview, a rim and the player's view
+.disc {
+  fill: rgb(20 18 16 / 86%);
+}
+
+// The overview lightens the disc, so a black square around a map disappears
+.map {
+  filter: brightness(1.25);
+  mix-blend-mode: lighten;
+}
+
+.ground {
+  fill: rgb(150 150 140 / 55%);
+}
+
+.rim {
+  fill: none;
+  stroke: rgb(255 255 255 / 16%);
+  stroke-width: 2;
+}
+
+.cone {
+  fill: rgb(255 255 255 / 14%);
+}
+
+.dot {
+  stroke: rgb(0 0 0 / 65%);
+  stroke-width: 2.5;
+}
+
+.enemy {
+  fill: #ff4b4b;
+}
+
+// The killfeed: dark rows, the player's own kill outlined in red
+.row {
+  fill: rgb(10 12 14 / 55%);
+}
+
+.mine {
+  fill: rgb(10 12 14 / 65%);
+  stroke: #e5484d;
+  stroke-width: 2;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.icon {
+  fill: #ffffff;
+}
+
+.line {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.cut {
+  stroke: #e5484d;
+}
+
+// Weapons on the belt: the one in hand in full colour, the others dim
+.held,
+.carried {
+  fill: var(--hud);
+  paint-order: stroke;
+  stroke: rgb(0 0 0 / 40%);
+  stroke-width: 2px;
+}
+
+.carried {
+  opacity: 0.6;
+}
+
+.screen {
+  fill: rgb(0 0 0 / 55%);
+}
+
+.weapon {
+  fill: rgb(255 255 255 / 85%);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.slot {
+  fill: rgb(255 255 255 / 55%);
+  font-size: 13px;
+}
+
+// Health, the emblem and ammunition along the bottom, in the HUD colour
+.rule {
+  fill: none;
+  stroke: var(--hud);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+}
+
+.fill {
+  fill: var(--hud);
+}
+
+.big {
+  fill: var(--hud);
+  font-size: 44px;
+}
+
+.reserve {
+  fill: var(--hud);
+  font-size: 22px;
+}
+
+.emblem {
+  fill: rgb(10 12 14 / 40%);
+  stroke: var(--hud);
+  stroke-width: 2.5;
+}
+
+.money {
+  fill: var(--hud);
+  font-size: 30px;
+}
+
+// A small green crosshair in the middle of the screen
+.crosshair {
+  fill: none;
+  stroke: #7dff7a;
+  stroke-width: 3;
+}

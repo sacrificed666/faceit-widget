@@ -1,0 +1,71 @@
+@use "@/shared/styles/mixins" as *;
+
+// A group of the tab, a hairline above it like the groups before it
+.group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+
+// Group headings in the heavy italic capitals of the broadcast
+.heading {
+  @include display;
+
+  color: var(--ink);
+  line-height: 1.2;
+
+  @include text(sm);
+}
+
+.hint,
+.waiting {
+  color: var(--ink-muted);
+
+  @include text(xs);
+}
+
+.download {
+  @include pill-outline;
+
+  flex-shrink: 0;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 2.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.show {
+  @include pill-outline;
+
+  align-self: flex-start;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+// The card as it will be saved, with its download button under it
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  animation: card-in 200ms ease-out both;
+}
+
+.picture {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+}
+
+// The card fades in with a small rise
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+}

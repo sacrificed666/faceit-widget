@@ -1,0 +1,14 @@
+// The box keeps its own size; the content sits in its middle at any scale
+.box {
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  transform-origin: center;
+}

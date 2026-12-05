@@ -1,0 +1,52 @@
+@use "@/shared/styles/mixins" as *;
+
+// A card of the builder with cut corners, lit in its corner like every panel of the FACEIT apps
+.panel {
+  @include panel;
+
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+
+  @include from(sm) {
+    padding: 1.5rem;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+// The icon on a tinted tile with cut corners and a fine edge
+.icon {
+  @include chamfer-surface(0.375rem, rgb(var(--accent-rgb) / 0.12), rgb(var(--accent-rgb) / 0.3));
+
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--accent-text);
+}
+
+// Block titles speak in heavy italic capitals
+.title {
+  @include display;
+
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  line-height: 1.1;
+
+  @include text(lg);
+}
+
+.aside {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}

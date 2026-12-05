@@ -1,0 +1,34 @@
+@use "@/shared/styles/mixins" as *;
+
+// The title and the lead above the builder
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 0.5rem 1.5rem;
+
+  @include from(sm) {
+    padding-block: 1rem 1.75rem;
+  }
+}
+
+.kicker {
+  @include kicker;
+}
+
+// The title in the heavy italic capitals of every page, sized so long words fit a phone
+.title {
+  @include page-title;
+
+  max-width: 52rem;
+  font-size: 2.125rem;
+  text-wrap: balance;
+
+  @include from(sm) {
+    font-size: 3.25rem;
+  }
+}
+
+.lead {
+  @include page-lead;
+}

@@ -1,0 +1,81 @@
+{
+  "name": "faceit-widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A FACEIT CS2 stream overlay for OBS and Streamlabs with a live builder, built with Next.js and React, in ten languages.",
+  "homepage": "https://widget.sacrificed.me",
+  "license": "MIT",
+  "author": "Illia Movchko (https://github.com/sacrificed666)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sacrificed666/faceit-widget.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "lint:text": "node scripts/check-text.mjs",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run lint:text && npm run format:check && npm run typecheck && npm run test:run"
+  },
+  "dependencies": {
+    "country-flag-icons": "^1.6.20",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.0.3",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "jsdom": "^31.0.1",
+    "lighthouse": "^13.6.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "sass": "^1.108.2",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "fsevents": false
+  },
+  "monitor": {
+    "paths": [
+      "/healthz",
+      "/healthz/faceit",
+      "/en",
+      "/overlay/en",
+      "/.well-known/security.txt",
+      "/robots.txt",
+      "/sitemap.xml"
+    ],
+    "pages": [
+      "/en"
+    ]
+  }
+}

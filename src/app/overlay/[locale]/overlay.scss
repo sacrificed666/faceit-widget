@@ -1,0 +1,36 @@
+// A bare, transparent page for the browser source of OBS
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+// No background and no colour scheme, so OBS sees through the page
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+
+// Room around the widget for its shadow and the word about a new session
+body {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Hidden on screen but read by screen readers
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}

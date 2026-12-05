@@ -1,0 +1,47 @@
+@use "@/shared/styles/mixins" as *;
+
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-secondary);
+
+  @include chamfer(0.375rem);
+  @include transition-colors;
+  @include chamfer-focus-over(0.375rem);
+
+  // Under the pointer a breath of orange, its icon in orange
+  @include hover {
+    background-color: var(--hover);
+    color: var(--accent-text);
+  }
+}
+
+// Sizes that the class of a caller can override
+:where(.medium) {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+:where(.small) {
+  width: 2rem;
+  height: 2rem;
+}
+
+// A filled square, such as the close button of a panel
+.inset {
+  background-color: var(--inset);
+}
+
+// An outlined square that turns to the accent under the pointer
+.outline {
+  @include chamfer-surface(0.375rem, transparent, var(--line-strong));
+
+  @include hover {
+    --edge: rgb(var(--accent-rgb) / 0.6);
+
+    background-color: var(--hover);
+    color: var(--accent-text);
+  }
+}
