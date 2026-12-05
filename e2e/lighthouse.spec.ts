@@ -23,7 +23,8 @@ for (const budget of BUDGETS) {
     try {
       const result = await lighthouse(
         `${baseURL}${budget.path}`,
-        { port: PORT, output: "html", logLevel: "error" },
+        // Lighthouse ignores what it blocks; the wiki turns CI runners away
+        { port: PORT, output: "html", logLevel: "error", blockedUrlPatterns: ["*static.wikia.nocookie.net*"] },
         budget.desktop ? desktopConfig : undefined,
       );
       const report = result?.lhr;
