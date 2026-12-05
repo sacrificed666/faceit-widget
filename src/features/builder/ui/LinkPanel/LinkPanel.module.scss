@@ -1,0 +1,103 @@
+@use "@/shared/styles/mixins" as *;
+
+.link {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.label {
+  @include label-caps;
+}
+
+// The size of the browser source as one quiet chip
+.size {
+  flex-shrink: 0;
+  border-radius: 0.125rem;
+  padding: 0.125rem 0.5rem;
+  background-color: var(--inset);
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  @include text(xs);
+}
+
+// The link in a quiet field that selects itself, beside its buttons
+.field {
+  @include chamfer-surface(0.375rem, var(--inset), var(--line));
+
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+  text-overflow: ellipsis;
+
+  @include text(xs);
+
+  // 16 px on touch screens, so iOS does not zoom in
+  @media (pointer: coarse) {
+    font-size: 1rem;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+// The main action of the page in the accent
+.copy {
+  @include pill-accent;
+
+  flex-shrink: 0;
+  justify-content: center;
+  min-height: 2.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+// Opening the widget in a tab: a round button with an icon
+.open {
+  @include pill-outline;
+
+  flex-shrink: 0;
+  justify-content: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+.waiting {
+  border: 1px dashed var(--line-strong);
+  border-radius: 0.25rem;
+  padding: 0.75rem 0.875rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+
+  @include text(sm);
+}
+
+.status {
+  min-height: 0;
+  color: var(--accent-text);
+  font-weight: 600;
+
+  @include text(xs);
+
+  &:empty {
+    display: none;
+  }
+}

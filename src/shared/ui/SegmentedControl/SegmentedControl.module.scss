@@ -1,0 +1,142 @@
+@use "@/shared/styles/mixins" as *;
+
+.control {
+  min-width: 0;
+
+  @include below(sm) {
+    width: 100%;
+  }
+}
+
+// The name over the pills in small capitals, like every label
+.legend {
+  margin-bottom: 0.5rem;
+
+  @include label-caps;
+}
+
+// Inline: the name on the left and the pills on the right, under it when there is no room
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 0.75rem;
+
+  .legend {
+    float: left;
+    margin: 0;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+
+    @include text(sm);
+  }
+
+  .track {
+    margin-left: auto;
+  }
+}
+
+// Pills that take a second row on a narrow screen instead of scrolling
+.wrap .track {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+// The pills scroll sideways instead of wrapping
+.track {
+  position: relative;
+  display: flex;
+  max-width: 100%;
+  gap: 0.125rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem;
+  background-color: var(--inset);
+
+  @include chamfer(0.5rem);
+
+  @include scrollbar-thin;
+}
+
+// Pills share a phone's width, six without scrolling, and reach a finger's height
+.option {
+  @include touch-reach(0.375rem, 0);
+
+  position: relative;
+  flex-shrink: 0;
+
+  @include below(sm) {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+.fill {
+  position: relative;
+  flex: 1;
+  text-align: center;
+}
+
+.input {
+  @include visually-hidden;
+}
+
+// A pill with an optional icon before its label
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.125rem;
+  padding: 0.4375rem 0.375rem;
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+
+  @include transition-colors;
+
+  @include from(sm) {
+    padding-inline: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  @include hover {
+    background-color: var(--hover);
+    color: var(--ink);
+  }
+
+  .input:checked + & {
+    @include chosen;
+  }
+
+  .input:focus-visible + & {
+    @include focus-ring(-2px);
+  }
+
+  // The selected option of a radio group
+  @media (forced-colors: active) {
+    .input:checked + & {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}
+
+.small {
+  padding: 0.25rem 0.5rem;
+
+  @include text(xs);
+
+  @include from(sm) {
+    padding-inline: 0.625rem;
+  }
+}

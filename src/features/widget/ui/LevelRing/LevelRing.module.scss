@@ -1,0 +1,11 @@
+// The mark keeps its size and sits on its own line box
+.ring {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 9999px;
+}
+
+// The plate is square, so its cut-out follows the corners
+.plate {
+  border-radius: 25%;
+}

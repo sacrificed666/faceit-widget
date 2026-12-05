@@ -1,0 +1,398 @@
+@use "sass:map";
+
+// Phone, tablet and desktop widths
+$breakpoints: (
+  "xs": 30rem,
+  "sm": 40rem,
+  "md": 48rem,
+  "lg": 64rem,
+  "xl": 80rem,
+  "2xl": 96rem,
+);
+
+// Font sizes of the type scale; their line heights are tokens
+$text: (
+  "xs": 0.75rem,
+  "sm": 0.875rem,
+  "base": 1rem,
+  "lg": 1.125rem,
+  "xl": 1.25rem,
+  "2xl": 1.5rem,
+  "3xl": 1.875rem,
+  "4xl": 2.25rem,
+  "5xl": 3rem,
+  "6xl": 3.75rem,
+  "7xl": 4.5rem,
+  "8xl": 6rem,
+);
+
+// Styles from a breakpoint up
+@mixin from($name) {
+  @media (width >= map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Styles below a breakpoint
+@mixin below($name) {
+  @media (width < map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Styles only for a mouse or a trackpad
+@mixin can-hover {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+// Hover styles only for a mouse or a trackpad
+@mixin hover {
+  @include can-hover {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+// A font size of the scale with its line height
+@mixin text($size) {
+  font-size: map.get($text, $size);
+  line-height: var(--leading-#{$size});
+}
+
+// The keyboard focus outline
+@mixin focus-ring($offset: 2px) {
+  outline: 2px solid var(--accent);
+  outline-offset: $offset;
+}
+
+// Hidden on screen but read by screen readers
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// One line of text that ends with an ellipsis
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Colour changes on hover and focus, the edge of cut shapes and the chosen bar included
+@mixin transition-colors($duration: var(--duration)) {
+  transition-property:
+    color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, box-shadow, --edge;
+  transition-timing-function: var(--ease);
+  transition-duration: $duration;
+}
+
+// Moves, turns and scales
+@mixin transition-transform($duration: var(--duration)) {
+  transition-property: transform, translate, scale, rotate;
+  transition-timing-function: var(--ease);
+  transition-duration: $duration;
+}
+
+// What is chosen: a soft fill, an accent bar along the bottom and words in the accent
+@mixin chosen {
+  background-color: rgb(var(--accent-rgb) / 0.16);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  color: var(--chosen-text);
+  font-weight: 800;
+}
+
+// A shape with its top-left and bottom-right corners cut off
+@mixin chamfer($cut: 1rem) {
+  clip-path: polygon(#{$cut} 0, 100% 0, 100% calc(100% - #{$cut}), calc(100% - #{$cut}) 100%, 0 100%, 0 #{$cut});
+}
+
+// The two cut corners of a chamfered edge, drawn just inside the cut like the straight sides
+@function chamfer-lines($cut, $color, $width: var(--edge-width)) {
+  // A box wider than the cut, so the band is never clipped where it meets a side
+  $size: calc(#{$cut} + 2 * #{$width});
+  // Distances along a 135deg gradient: the cut sits at cut / sqrt(2) from its corner
+  $near: calc(#{$cut} * 0.7071);
+  $far: calc((#{$cut} + 4 * #{$width}) * 0.7071);
+  $start: linear-gradient(
+    135deg,
+    transparent #{$near},
+    #{$color} #{$near} calc(#{$near} + #{$width}),
+    transparent calc(#{$near} + #{$width})
+  );
+  $end: linear-gradient(
+    135deg,
+    transparent calc(#{$far} - #{$width}),
+    #{$color} calc(#{$far} - #{$width}) #{$far},
+    transparent #{$far}
+  );
+  @return $start top left / #{$size} #{$size} no-repeat, $end bottom right / #{$size} #{$size} no-repeat;
+}
+
+// The whole edge of a chamfered shape: four sides and two cut corners mitred together, inside
+@function chamfer-frame($cut, $color, $width: var(--edge-width)) {
+  $line: linear-gradient(#{$color}, #{$color});
+  // A side stops where its inner line meets the cut, so the joints stay mitred
+  $side: calc(100% - #{$cut} - 0.4142 * #{$width});
+  @return chamfer-lines($cut, $color, $width), $line right top / #{$side} #{$width} no-repeat,
+    $line left bottom / #{$width} #{$side} no-repeat, $line left bottom / #{$side} #{$width} no-repeat,
+    $line right top / #{$width} #{$side} no-repeat;
+}
+
+// Keyboard focus on a cut shape: its own edge in the accent at twice the width, never a square outline
+@mixin chamfer-focus {
+  --edge: var(--accent);
+  --edge-width: 2px;
+
+  outline: none;
+}
+
+// Keyboard focus on a cut shape without an edge of its own: the same edge drawn over it
+@mixin chamfer-focus-over($cut, $color: var(--accent)) {
+  &:focus-visible {
+    position: relative;
+    outline: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: chamfer-frame($cut, $color, 2px);
+      pointer-events: none;
+    }
+  }
+}
+
+// A chamfered shape with a fine edge that follows the cut, its fill and edge colour
+@mixin chamfer-surface($cut, $fill, $edge: var(--line)) {
+  --edge: #{$edge};
+
+  @include chamfer($cut);
+
+  border: 0;
+  background: chamfer-frame($cut, var(--edge)), $fill;
+  background-origin: border-box;
+
+  &:focus-visible {
+    @include chamfer-focus;
+  }
+}
+
+// The card surface of every block: corners cut, a fine edge and a light in its corner
+@mixin panel($cut: 1rem) {
+  --edge: var(--line);
+
+  @include chamfer($cut);
+
+  border: 0;
+  border-radius: 0;
+  background:
+    var(--glint, linear-gradient(transparent, transparent)), chamfer-frame($cut, var(--edge)),
+    radial-gradient(70% 90% at 100% 0%, rgb(var(--accent-rgb) / var(--glow-strength)), transparent 68%), var(--surface);
+  background-origin: border-box;
+  transition: --edge var(--duration) var(--ease);
+
+  // The cut corners would clip a square outline, so focus thickens the edge instead
+  &:focus-visible {
+    @include chamfer-focus;
+  }
+
+  // Under a mouse the edge warms and the surface lights up where the pointer is
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      --edge: rgb(var(--accent-rgb) / 0.4);
+      --glint: radial-gradient(
+          20rem circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+          rgb(var(--accent-rgb) / 0.07),
+          transparent 65%
+        )
+        fixed;
+    }
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+  }
+
+  @media print {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    break-inside: avoid;
+  }
+}
+
+// Thin scrollbars for content that scrolls sideways
+@mixin scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+// Side shadows while a sideways scroller has more to show
+@mixin scroll-edges {
+  background:
+    linear-gradient(to right, var(--surface) 40%, transparent) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 40%, transparent) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent) left center / 0.875rem 100% no-repeat
+      scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent) right center / 0.875rem 100% no-repeat
+      scroll,
+    var(--surface);
+}
+
+// The small accent line above a page title, led by a slanted stripe
+@mixin kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--accent-text);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  @include text(xs);
+
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 0.25rem;
+    background-color: var(--accent);
+    transform: skewX(-24deg);
+  }
+}
+
+// Heavy italic capitals, the voice of titles and big figures
+@mixin display {
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+// Small capitals with wide tracking, for labels over figures
+@mixin label-caps {
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+// The title of a page, in heavy italic capitals
+@mixin page-title {
+  @include display;
+
+  color: var(--ink);
+  font-size: 2.5rem;
+  line-height: 0.95;
+
+  @include from(sm) {
+    font-size: 3.625rem;
+  }
+}
+
+// The lead paragraph under a page title
+@mixin page-lead {
+  max-width: 42rem;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+
+  @include text(base);
+
+  @include from(sm) {
+    @include text(lg);
+  }
+}
+
+// A button with cut corners and an outline
+@mixin pill-outline {
+  @include chamfer-surface(0.5rem, transparent, var(--line-strong));
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: var(--ink);
+  font-weight: 700;
+
+  @include text(sm);
+  @include transition-colors;
+
+  @include hover {
+    --edge: var(--accent);
+
+    background-color: rgb(var(--accent-rgb) / 0.08);
+    color: var(--accent-text);
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid ButtonText;
+  }
+}
+
+// A button with cut corners in the accent colour
+@mixin pill-accent {
+  @include chamfer(0.5rem);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+
+  @include text(sm);
+  @include transition-colors;
+  @include chamfer-focus-over(0.5rem, var(--accent-ink));
+
+  @include hover {
+    background-color: color-mix(in oklab, var(--accent), white 12%);
+  }
+}
+
+// Side padding of the page that keeps clear of the notch in landscape
+@mixin gutter {
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-left: max(1rem, env(safe-area-inset-left));
+
+  @include from(sm) {
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+  }
+
+  @include from(lg) {
+    padding-right: max(2rem, env(safe-area-inset-right));
+    padding-left: max(2rem, env(safe-area-inset-left));
+  }
+}
+
+// Left out of a printed page
+@mixin hide-in-print {
+  @media print {
+    display: none;
+  }
+}
+
+// On touch screens a small control reaches further than it shows, toward a finger's size
+@mixin touch-reach($block: 0.5rem, $inline: 0.25rem) {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: (-$block) (-$inline);
+    }
+  }
+}

@@ -1,0 +1,18 @@
+// The whole width of the browser source, with the widget at the chosen side
+.stage {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.left {
+  justify-content: flex-start;
+}
+
+.center {
+  justify-content: center;
+}
+
+.right {
+  justify-content: flex-end;
+}

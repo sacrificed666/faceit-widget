@@ -1,0 +1,18 @@
+@use "@/shared/styles/mixins" as *;
+
+// The picture fills its frame over the map's colour, a little soft
+.scene {
+  position: absolute;
+  inset: 0;
+  background-color: var(--tint);
+  background-image: radial-gradient(75% 75% at 50% 50%, transparent 55%, rgb(0 0 0 / 35%)), var(--photo);
+  background-position: center;
+  background-size: cover;
+  filter: blur(0.6px) saturate(1.05);
+  transform: scale(1.01);
+
+  // Wide screens with sharp pixels get the larger picture
+  @media (width >= 900px) and (resolution >= 2x) {
+    background-image: radial-gradient(75% 75% at 50% 50%, transparent 55%, rgb(0 0 0 / 35%)), var(--sharp);
+  }
+}

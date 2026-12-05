@@ -1,0 +1,27 @@
+@use "@/shared/styles/mixins" as *;
+
+.group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.hint {
+  color: var(--ink-muted);
+
+  @include text(xs);
+}
+
+// Switches as rows of one list
+.switches {
+  display: flex;
+  flex-direction: column;
+}

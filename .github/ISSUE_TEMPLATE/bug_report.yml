@@ -1,0 +1,75 @@
+name: 🐞 Bug report
+description: Something does not work as expected
+title: "🐞 "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a problem! Please check the existing issues first.
+  - type: textarea
+    id: description
+    attributes:
+      label: 📝 What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 🔁 Steps to reproduce
+      placeholder: |
+        1. Find a player in the builder
+        2. Choose the Bar layout
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: ✅ Expected behaviour
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: 🗺️ Where does it happen?
+      options:
+        - Builder
+        - Widget in OBS or Streamlabs
+        - Widget in a browser
+        - Open Graph image or search result
+        - Setup or deployment
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 🏷️ Version
+      description: Shown in the footer of the app.
+      placeholder: v1.0.0
+  - type: input
+    id: environment
+    attributes:
+      label: 💻 Browser and device
+      placeholder: Chrome 140 on Windows 11, Safari on iPhone 17…
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: 🎨 Appearance
+      description: Settings → Appearance
+      options:
+        - Auto
+        - Light
+        - Dark
+  - type: input
+    id: obs
+    attributes:
+      label: 🎥 OBS or Streamlabs version
+      description: Only for a problem with the widget on stream.
+      placeholder: OBS Studio 31.1 on Windows 11…
+  - type: textarea
+    id: context
+    attributes:
+      label: 📎 Screenshots or extra context

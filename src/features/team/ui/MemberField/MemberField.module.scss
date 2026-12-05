@@ -1,0 +1,109 @@
+@use "@/shared/styles/mixins" as *;
+
+// One place of the team: its number, the field and a remove button on a row
+.member {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.number {
+  display: inline-flex;
+  width: 1.5rem;
+  flex-shrink: 0;
+  justify-content: center;
+  color: var(--ink-muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  @include text(xs);
+}
+
+// The cut field, the avatar or a magnifier inside it
+.box {
+  @include chamfer-surface(0.375rem, var(--inset), var(--line-strong));
+
+  display: flex;
+  min-width: 0;
+  min-height: 2.75rem;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.875rem 0.25rem 0.625rem;
+
+  @include transition-colors;
+
+  &:focus-within {
+    @include chamfer-focus;
+  }
+}
+
+// A problem tints the edge red, like the field of the player builder
+.invalid {
+  --edge: color-mix(in oklab, var(--bad) 60%, transparent);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+}
+
+.input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  outline: none;
+
+  @include text(sm);
+
+  // The cross beside the field takes the player out, so the field has no cross of its own
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  // 16 px on touch screens, so iOS does not zoom in
+  @media (pointer: coarse) {
+    font-size: 1rem;
+  }
+}
+
+// The level and the ELO of a found player at the end of the field
+.found {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ink-secondary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  @include text(xs);
+}
+
+.status {
+  padding-left: 2rem;
+  color: var(--ink-muted);
+
+  @include text(xs);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.problem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--bad);
+}

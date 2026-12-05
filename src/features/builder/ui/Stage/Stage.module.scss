@@ -1,0 +1,452 @@
+@use "@/shared/styles/mixins" as *;
+
+// The stage: tools, the frame and the trial buttons; as tall as the screen beside the panel
+.stageBlock {
+  @include panel;
+
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+
+  @include from(sm) {
+    padding: 1rem;
+  }
+}
+
+// The tools above the stage in one wrapping row
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// The HUD switch and the replay button keep together when the toolbar wraps
+.extras {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// The scene and place pickers are as wide as their longest name
+.scenes,
+.places {
+  width: auto;
+  max-width: 100%;
+}
+
+// A small button of the stage with cut corners and a fine edge
+.tool {
+  @include chamfer-surface(0.375rem, transparent, var(--line-strong));
+
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  @include text(xs);
+  @include transition-colors;
+
+  @include hover {
+    --edge: rgb(var(--accent-rgb) / 0.5);
+
+    background-color: var(--hover);
+    color: var(--ink);
+  }
+}
+
+// A switched-on tool: the bar of what is chosen under a warm edge
+.on {
+  @include chosen;
+
+  --edge: rgb(var(--accent-rgb) / 0.45);
+}
+
+// Whether the stage shows a real player or the sample, at the end of the trial row
+.live,
+.sample {
+  margin-left: auto;
+  border-radius: 0.125rem;
+  padding: 0.25rem 0.625rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  @include text(xs);
+}
+
+// The preset tried on the stage, named where the live mark usually is
+.trying {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: auto;
+  border-radius: 0.125rem;
+  padding: 0.25rem 0.625rem;
+  background-color: rgb(var(--accent-rgb) / 0.14);
+  color: var(--accent-text);
+  font-weight: 700;
+  white-space: nowrap;
+  animation: trying-in 160ms ease-out both;
+
+  @include text(xs);
+}
+
+// The mark of a tried preset fades in
+@keyframes trying-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.live {
+  background-color: var(--good-soft);
+  color: var(--good);
+}
+
+.sample {
+  background-color: var(--inset);
+  color: var(--ink-secondary);
+}
+
+// The room for the frame, as wide as the column and never taller than the screen allows
+.viewport {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  justify-content: center;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.closeView {
+  height: clamp(18rem, calc(100dvh - 13rem), 42rem);
+  background-color: var(--inset);
+}
+
+// The stream frame: a whole 1080p picture shrunk to the room, the widget at its true share
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.25rem;
+  overflow: hidden;
+
+  @include from(lg) {
+    width: min(100%, calc((100dvh - 13rem) * 16 / 9));
+  }
+}
+
+// The widget's place on the frame, kept off the edges like a source in OBS
+.slot {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+}
+
+.slot-top-left {
+  top: var(--margin);
+  left: var(--margin);
+}
+
+.slot-top {
+  top: var(--margin);
+  left: 50%;
+  translate: -50% 0;
+}
+
+.slot-top-right {
+  top: var(--margin);
+  right: var(--margin);
+}
+
+.slot-left {
+  top: 50%;
+  left: var(--margin);
+  translate: 0 -50%;
+}
+
+.slot-right {
+  top: 50%;
+  right: var(--margin);
+  translate: 0 -50%;
+}
+
+.slot-bottom-left {
+  bottom: var(--margin);
+  left: var(--margin);
+}
+
+.slot-bottom {
+  bottom: var(--margin);
+  left: 50%;
+  translate: -50% 0;
+}
+
+.slot-bottom-right {
+  right: var(--margin);
+  bottom: var(--margin);
+}
+
+// The close view: the scene behind, the widget at its zoom where the source puts it
+.close {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+// The widget's row scrolls when a zoom makes it larger than the room
+.place {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: safe center;
+  justify-content: safe center;
+  border-radius: 0.25rem;
+  padding: 32px;
+  overflow: auto;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.left {
+  justify-content: flex-start;
+}
+
+.right {
+  justify-content: safe flex-end;
+}
+
+.holder {
+  display: inline-flex;
+}
+
+// A still copy of the widget at its real size, out of sight, measured for OBS
+.measure {
+  position: absolute;
+  top: 0;
+  left: -10000px;
+  display: inline-flex;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+// The streamer's own screenshot, covering the frame
+.picture {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+}
+
+// Plain backdrops: a studio dusk, daylight, a green screen and the checkerboard of nothing
+.plain {
+  position: absolute;
+  inset: 0;
+}
+
+.plain-studio {
+  background:
+    radial-gradient(60% 60% at 70% 30%, rgb(255 140 60 / 18%), transparent 70%),
+    radial-gradient(80% 80% at 20% 90%, rgb(60 120 255 / 14%), transparent 70%),
+    linear-gradient(160deg, #202329, #0c0d0f);
+}
+
+.plain-daylight {
+  background:
+    radial-gradient(50% 40% at 20% 20%, rgb(255 255 255 / 90%), transparent 70%),
+    linear-gradient(160deg, #e9e6df, #c9d6dd);
+}
+
+.plain-green {
+  background-color: #00b140;
+}
+
+.plain-clear,
+.plain-own {
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(45deg, var(--inset) 25%, transparent 25%, transparent 75%, var(--inset) 75%),
+    linear-gradient(45deg, var(--inset) 25%, transparent 25%, transparent 75%, var(--inset) 75%);
+  background-position:
+    0 0,
+    10px 10px;
+  background-size: 20px 20px;
+}
+
+// A small sample of each scene in the list of scenes
+.swatch {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.125rem;
+  border-radius: 0.1875rem;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 15%);
+}
+
+// A map's own picture as its mark, over its colour while it loads
+.photo {
+  background:
+    var(--photo) center / cover,
+    var(--tint);
+}
+
+.swatch-studio {
+  background: linear-gradient(160deg, #2a2d33, #0c0d0f);
+}
+
+.swatch-daylight {
+  background: linear-gradient(160deg, #f4f2ec, #c9d6dd);
+}
+
+.swatch-green {
+  background: #00b140;
+}
+
+.swatch-clear,
+.swatch-own {
+  background:
+    repeating-conic-gradient(var(--inset) 0 25%, var(--surface) 0 50%) 0 0 / 8px 8px,
+    var(--surface);
+}
+
+// A small frame with a dot where the widget sits
+.where {
+  position: relative;
+  display: inline-block;
+  width: 1.75rem;
+  height: 1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 0.125rem;
+}
+
+.dot {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.3125rem;
+  border-radius: 1px;
+  background-color: var(--accent);
+}
+
+.dot-top-left {
+  top: 2px;
+  left: 2px;
+}
+
+.dot-top {
+  top: 2px;
+  left: calc(50% - 0.25rem);
+}
+
+.dot-top-right {
+  top: 2px;
+  right: 2px;
+}
+
+.dot-left {
+  top: calc(50% - 0.15625rem);
+  left: 2px;
+}
+
+.dot-right {
+  top: calc(50% - 0.15625rem);
+  right: 2px;
+}
+
+.dot-bottom-left {
+  bottom: 2px;
+  left: 2px;
+}
+
+.dot-bottom {
+  bottom: 2px;
+  left: calc(50% - 0.25rem);
+}
+
+.dot-bottom-right {
+  right: 2px;
+  bottom: 2px;
+}
+
+// The prompt for a screenshot over the empty frame
+.drop {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background-color: rgb(0 0 0 / 55%);
+  color: #ffffff;
+  text-align: center;
+
+  @include text(sm);
+
+  .tool {
+    border-color: rgb(255 255 255 / 40%);
+    color: #ffffff;
+  }
+}
+
+.file {
+  @include visually-hidden;
+}
+
+// Buttons that play a match on the stage
+.trial {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.trialLabel {
+  float: left;
+  margin-right: 0.25rem;
+
+  @include label-caps;
+}
+
+.win {
+  color: var(--good);
+}
+
+.loss {
+  color: var(--bad);
+}
+
+.note {
+  flex-basis: 100%;
+  order: 1;
+  color: var(--ink-muted);
+
+  @include text(xs);
+}
+
+// A dropped file that is not a picture, said in red under the note
+.refused {
+  flex-basis: 100%;
+  order: 2;
+  color: var(--bad);
+
+  @include text(xs);
+
+  &:empty {
+    display: none;
+  }
+}
